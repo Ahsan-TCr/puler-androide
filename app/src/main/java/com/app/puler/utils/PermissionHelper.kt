@@ -1,4 +1,4 @@
-package {{PACKAGE_NAME}}.utils
+package com.app.puler.utils
 
 import android.app.Activity
 import android.content.Context

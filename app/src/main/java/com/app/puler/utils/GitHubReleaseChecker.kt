@@ -1,6 +1,6 @@
-package {{PACKAGE_NAME}}.utils
+package com.app.puler.utils
 
-import {{PACKAGE_NAME}}.BuildConfig
+import com.app.puler.BuildConfig
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.net.HttpURLConnection
@@ -35,7 +35,7 @@ sealed class GitHubReleaseFetchResult {
 }
 
 /**
- * Checks GitHub Releases for the latest {{APP_NAME}} APK release.
+ * Checks GitHub Releases for the latest Puler APK release.
  * Uses HTTP ETag caching against api.github.com and automatically falls back to
  * rate-limit-free GitHub Web endpoints (`/releases/latest`, `/releases/expanded_assets/...`,
  * and `/releases.atom`) whenever the REST API hits HTTP 403/429 rate limits.
@@ -49,8 +49,8 @@ object GitHubReleaseChecker {
     private val downloadHrefRegex = Regex("""href\s*=\s*["']([^"']*?/releases/download/[^"']+)["']""", RegexOption.IGNORE_CASE)
     private val htmlTagRegex = Regex("""<[^>]+>""")
 
-    private const val WEB_USER_AGENT = "{{APP_NAME}}-Android/1.0"
-    private const val API_USER_AGENT = "{{APP_NAME}}-Android-Updater"
+    private const val WEB_USER_AGENT = "Puler-Android/1.0"
+    private const val API_USER_AGENT = "Puler-Android-Updater"
 
     private data class CachedEntry(
         val release: GitHubReleaseResult,
@@ -689,7 +689,7 @@ object GitHubReleaseChecker {
                 it.downloadUrl.substringBefore('?').endsWith(".apk", ignoreCase = true)
         }
         if (apkAssets.isEmpty()) return null
-        val appNameLower = "{{APP_NAME}}".lowercase()
+        val appNameLower = "Puler".lowercase()
         return apkAssets.maxByOrNull { asset ->
             val nameLower = asset.name.lowercase()
             var score = 0

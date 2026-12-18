@@ -1,4 +1,4 @@
-package {{PACKAGE_NAME}}
+package com.app.puler
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -10,16 +10,16 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import {{PACKAGE_NAME}}.ui.navigation.AppNavigation
-import {{PACKAGE_NAME}}.ui.theme.AppTheme
-import {{PACKAGE_NAME}}.updater.AppUpdateManager
-import {{PACKAGE_NAME}}.updater.AutoUpdateDialog
-import {{PACKAGE_NAME}}.utils.CrashHandler
-import {{PACKAGE_NAME}}.utils.ThemeManager
+import com.app.puler.ui.navigation.AppNavigation
+import com.app.puler.ui.theme.AppTheme
+import com.app.puler.updater.AppUpdateManager
+import com.app.puler.updater.AutoUpdateDialog
+import com.app.puler.utils.CrashHandler
+import com.app.puler.utils.ThemeManager
 
 class MainActivity : ComponentActivity() {
 
-    private val enableUpdater: Boolean = "{{ENABLE_UPDATER}}".trim().equals("true", ignoreCase = true)
+    private val enableUpdater: Boolean = "true".trim().equals("true", ignoreCase = true)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         CrashHandler.install(this)

@@ -1,9 +1,9 @@
-package {{PACKAGE_NAME}}.utils
+package com.app.puler.utils
 
 import android.content.Context
 import android.os.Build
 import android.util.Log
-import {{PACKAGE_NAME}}.BuildConfig
+import com.app.puler.BuildConfig
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -61,7 +61,7 @@ object CrashHandler {
         val timestamp = SimpleDateFormat("yyyy-MM-dd HH:mm:ss z", Locale.US).format(Date())
         val stacktrace = Log.getStackTraceString(throwable)
         val report = buildString {
-            appendLine("App: {{APP_NAME}} (v${BuildConfig.VERSION_NAME}, code ${BuildConfig.VERSION_CODE})")
+            appendLine("App: Puler (v${BuildConfig.VERSION_NAME}, code ${BuildConfig.VERSION_CODE})")
             appendLine("Time: $timestamp")
             appendLine("Device: ${Build.MANUFACTURER} ${Build.MODEL}")
             appendLine("Android: ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})")

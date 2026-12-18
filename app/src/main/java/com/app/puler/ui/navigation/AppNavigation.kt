@@ -1,4 +1,4 @@
-package {{PACKAGE_NAME}}.ui.navigation
+package com.app.puler.ui.navigation
 
 import android.graphics.Bitmap
 import android.view.ViewGroup
@@ -67,20 +67,20 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import {{PACKAGE_NAME}}.BuildConfig
-import {{PACKAGE_NAME}}.ui.components.AppTopBar
-import {{PACKAGE_NAME}}.ui.components.OfflineBanner
-import {{PACKAGE_NAME}}.updater.AppUpdateManager
-import {{PACKAGE_NAME}}.updater.AppUpdateStage
-import {{PACKAGE_NAME}}.utils.CrashHandler
-import {{PACKAGE_NAME}}.utils.ThemeManager
-import {{PACKAGE_NAME}}.utils.copyToClipboard
-import {{PACKAGE_NAME}}.utils.rememberIsOnline
+import com.app.puler.BuildConfig
+import com.app.puler.ui.components.AppTopBar
+import com.app.puler.ui.components.OfflineBanner
+import com.app.puler.updater.AppUpdateManager
+import com.app.puler.updater.AppUpdateStage
+import com.app.puler.utils.CrashHandler
+import com.app.puler.utils.ThemeManager
+import com.app.puler.utils.copyToClipboard
+import com.app.puler.utils.rememberIsOnline
 
-private const val NAV_STYLE = "{{NAV_STYLE}}"
-private val ENABLE_UPDATER: Boolean = "{{ENABLE_UPDATER}}".trim().equals("true", ignoreCase = true)
-private val ENABLE_WEBVIEW: Boolean = "{{ENABLE_WEBVIEW}}".trim().equals("true", ignoreCase = true)
-private const val APP_URL: String = "{{APP_URL}}"
+private const val NAV_STYLE = "BOTTOM_BAR"
+private val ENABLE_UPDATER: Boolean = "true".trim().equals("true", ignoreCase = true)
+private val ENABLE_WEBVIEW: Boolean = "false".trim().equals("true", ignoreCase = true)
+private const val APP_URL: String = ""
 
 private sealed class NavTab(
     val route: String,
@@ -110,7 +110,7 @@ fun AppNavigation() {
             topBar = {
                 Column {
                     AppTopBar(
-                        title = if (currentTab == NavTab.Home) "{{APP_NAME}}" else currentTab.label
+                        title = if (currentTab == NavTab.Home) "Puler" else currentTab.label
                     )
                     OfflineBanner(isOnline = isOnline)
                 }
@@ -168,7 +168,7 @@ fun AppNavigation() {
             topBar = {
                 Column {
                     AppTopBar(
-                        title = if (showSettings) "Settings" else "{{APP_NAME}}",
+                        title = if (showSettings) "Settings" else "Puler",
                         navigationIcon = {
                             if (showSettings) {
                                 IconButton(onClick = { showSettings = false }) {
@@ -221,7 +221,7 @@ fun HomeScreen(modifier: Modifier = Modifier) {
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
-            text = "{{APP_NAME}}",
+            text = "Puler",
             style = MaterialTheme.typography.headlineMedium,
             color = MaterialTheme.colorScheme.onBackground
         )
@@ -491,7 +491,7 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
         Spacer(modifier = Modifier.height(4.dp))
 
         Text(
-            text = "{{APP_NAME}} v${BuildConfig.VERSION_NAME}",
+            text = "Puler v${BuildConfig.VERSION_NAME}",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )

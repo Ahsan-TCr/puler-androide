@@ -1,4 +1,4 @@
-package {{PACKAGE_NAME}}.ui.theme
+package com.app.puler.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
@@ -9,10 +9,10 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import {{PACKAGE_NAME}}.utils.ThemeManager
+import com.app.puler.utils.ThemeManager
 
-private val PrimaryColor = parseHexColor("{{PRIMARY_COLOR_HEX}}", Color(0xFF6750A4))
-private val AccentColor = parseHexColor("{{ACCENT_COLOR_HEX}}", Color(0xFF625B71))
+private val PrimaryColor = parseHexColor("0xFF0EA5E9", Color(0xFF6750A4))
+private val AccentColor = parseHexColor("0xFF0EA5E9", Color(0xFF625B71))
 
 private val LightColorScheme = lightColorScheme(
     primary = PrimaryColor,

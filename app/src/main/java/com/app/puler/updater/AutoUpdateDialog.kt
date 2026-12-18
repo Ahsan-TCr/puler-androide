@@ -1,4 +1,4 @@
-package {{PACKAGE_NAME}}.updater
+package com.app.puler.updater
 
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
@@ -209,7 +209,7 @@ fun AutoUpdateDialog(
                     }
                 } else {
                     Text(
-                        text = "A newer version of {{APP_NAME}} is available on GitHub Releases. Open in your browser to download and install.",
+                        text = "A newer version of Puler is available on GitHub Releases. Open in your browser to download and install.",
                         style = MaterialTheme.typography.bodySmall,
                         color = colorScheme.onSurfaceVariant
                     )
